@@ -25,6 +25,10 @@ depends: [
   "ocamlformat" {with-dev-setup & = "0.30.0"}
   "odoc" {with-doc}
 ]
+dev-repo: "git+https://github.com/vouillon/dream-navette.git"
+x-maintenance-intent: ["(latest)"]
+# The build field that dune generates, but without the tests on macOS: they
+# listen on local sockets, which opam's sandbox forbids there.
 build: [
   ["dune" "subst"] {dev}
   [
@@ -35,9 +39,7 @@ build: [
     "-j"
     jobs
     "@install"
-    "@runtest" {with-test}
+    "@runtest" {with-test & os != "macos"}
     "@doc" {with-doc}
   ]
 ]
-dev-repo: "git+https://github.com/vouillon/dream-navette.git"
-x-maintenance-intent: ["(latest)"]
