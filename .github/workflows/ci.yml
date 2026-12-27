@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        ocaml: ["4.14", "5.4"]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: ${{ matrix.ocaml }}
+      # Until navette is on opam.
+      - run: |
+          for p in kit wire httpc httpd lwt lwt-ssl ws; do
+            opam pin add -n navette-$p git+https://github.com/ocaml-sdks/navette.git
+          done
+      - run: opam install --deps-only --with-test ./dream-navette.opam
+      - run: opam exec -- dune build
+      - run: opam exec -- dune runtest

@@ -1,0 +1,17 @@
+(library
+ (public_name dream-navette)
+ (name dream_navette)
+ (private_modules adapt errors)
+ (libraries
+  bigstringaf
+  dream
+  dream.certificate
+  dream.server
+  dream-pure
+  lwt
+  lwt.unix
+  navette-httpd
+  navette-kit
+  navette-lwt-ssl.httpd
+  navette-ws
+  x509))

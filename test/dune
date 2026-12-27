@@ -1,0 +1,12 @@
+(test
+ (name test_dream_navette)
+ (package dream-navette)
+ (libraries
+  dream
+  dream-navette
+  lwt
+  lwt.unix
+  navette-httpc
+  navette-lwt.httpc
+  navette-ws
+  unix))
